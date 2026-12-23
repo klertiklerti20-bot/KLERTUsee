@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>КРАВАВИЙ — Telegram Game</title>
+<style>
+:root{--bg:#101326;--panel:#1c2140;--panel2:#292e55;--gold:#ffc84a;--mint:#48e0a0;--pink:#ff5dba;--blue:#5b8cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#343d75 0,#171b35 45%,#0e1121 100%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding-bottom:90px}
+header{padding:18px 16px 12px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#11152beF;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid #ffffff12}
+.logo{font-weight:1000;letter-spacing:1.5px;font-size:22px;text-shadow:0 3px 0 #792c43,0 0 20px #ff527b}.logo span{color:var(--gold)}
+.balance{background:#282d50;border:1px solid #ffffff22;border-radius:24px;padding:9px 13px;font-weight:900;color:var(--gold)}
+main{max-width:720px;margin:auto;padding:14px}
+.hero{border:1px solid #8c9fff66;border-radius:24px;padding:20px;min-height:190px;overflow:hidden;position:relative;background:linear-gradient(125deg,#1b67a7,#5144b7 60%,#b04e93);box-shadow:0 12px 35px #0006}
+.hero:after{content:"❄️ ✨ 🎄";position:absolute;right:15px;top:10px;font-size:26px;opacity:.8}.hero h1{font-size:30px;line-height:1;margin:12px 0 8px;font-weight:1000}.hero p{margin:0 0 16px;color:#e7efff;font-weight:700}.hero .mascot{position:absolute;right:12px;bottom:5px;font-size:94px;filter:drop-shadow(0 9px 5px #14204b)}button{border:0;color:white;font:inherit;font-weight:850;cursor:pointer}.cta{background:linear-gradient(90deg,#48baff,#7257ff);padding:12px 22px;border-radius:30px;box-shadow:0 5px 0 #30358c}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}.stat{background:#252b4c;border:1px solid #ffffff12;border-radius:15px;padding:10px;text-align:center}.stat b{display:block;color:var(--gold);font-size:18px}.stat small{color:#abb5dd}
+h2{font-size:23px;margin:22px 2px 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{min-height:170px;border-radius:20px;padding:12px;background:linear-gradient(145deg,#30365f,#1e2341);border:1px solid #ffffff16;position:relative;overflow:hidden;text-align:left;transition:.15s}.tile:active{transform:scale(.97)}.tile .art{font-size:66px;text-align:center;display:block;filter:drop-shadow(0 7px 4px #0006);margin:5px 0}.tile strong{font-size:16px;display:block}.tile small{color:#b9c4e8}.tag{position:absolute;right:8px;top:8px;background:#36c879;color:#092c1a;font-size:10px;padding:4px 8px;border-radius:10px;font-weight:1000}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#171b35f2;backdrop-filter:blur(12px);border-top:1px solid #ffffff1c;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:8}.tab{background:transparent;color:#9ca8d3;font-size:11px;padding:6px 1px}.tab span{display:block;font-size:22px;margin-bottom:2px}.tab.active{color:white;background:#343b6b;border-radius:15px}
+.page{display:none}.page.active{display:block}.giftgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.gift{background:#1d2030;border:1px solid #ffffff13;border-radius:16px;text-align:center;padding:12px 5px;min-height:130px}.gift .art{font-size:43px}.price{display:inline-block;margin-top:7px;background:#483a26;color:#ffd36a;border-radius:20px;padding:5px 10px;font-weight:900;font-size:13px}
+.progress{height:10px;border-radius:20px;background:#10142a;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#48e0a0,#59a9ff);width:30%;border-radius:20px}
+.action{background:linear-gradient(90deg,#f3a92f,#ffcf58);color:#38230b;border-radius:14px;padding:11px 16px;width:100%;margin-top:10px}.secondary{background:#3a426e;color:white;border-radius:14px;padding:10px 14px;margin-top:8px;width:100%}
+.gamebox{background:linear-gradient(145deg,#282e57,#171c36);border:1px solid #ffffff1a;border-radius:22px;padding:18px;text-align:center}.big{font-size:88px;margin:12px}.muted{color:#aeb9df}.toast{position:fixed;top:75px;left:50%;transform:translateX(-50%);background:#27315b;border:1px solid #8da2ff;padding:10px 16px;border-radius:20px;z-index:20;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}.coin{color:var(--gold)}.sectionhead{display:flex;justify-content:space-between;align-items:center}.sectionhead button{background:#31395f;border-radius:20px;padding:7px 12px;font-size:12px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}.hero{min-height:220px}.hero .mascot{font-size:125px}.tile{min-height:190px}}
+</style></head>
+<body>
+<header><div class="logo">🐸 КРАВАВИЙ<span> .GAME</span></div><div class="balance">⭐ <b id="stars">250</b></div></header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div style="font-weight:900;color:#ffe38a">❄ ЗИМОВИЙ ІВЕНТ</div><h1>КРАВАВИЙ<br>ТУРНІР</h1><p>Грай • збирай зірки • прокачуйся</p><button class="cta" onclick="go('games')">До ігор　❯</button><div class="mascot">🐸</div></div>
+ <div class="stats"><div class="stat"><b id="level">1</b><small>Рівень</small></div><div class="stat"><b id="power">1</b><small>Сила</small></div><div class="stat"><b id="wins">0</b><small>Перемоги</small></div></div>
+ <div class="sectionhead"><h2>Ігри</h2><button onclick="go('games')">Усі ігри →</button></div>
+ <div class="grid">
+  <button class="tile" onclick="openGame('upgrade')"><span class="tag">ПОПУЛЯРНЕ</span><span class="art">🛡️</span><strong>Апгрейд</strong><small>Прокачай свою силу</small></button>
+  <button class="tile" onclick="openGame('cow')"><span class="art">🐮</span><strong>Коров'ячий забіг</strong><small>Збирай подарунки</small></button>
+  <button class="tile" onclick="openGame('tap')"><span class="art">💎</span><strong>Клік-кристал</strong><small>Здобувай зірки</small></button>
+  <button class="tile" onclick="openGame('chest')"><span class="art">🎁</span><strong>Скарбниця</strong><small>Відкривай нагороди</small></button>
+ </div>
+ <h2>Подарунки дня</h2><div class="giftgrid"><div class="gift"><div class="art">💝</div>Серце<div class="price">⭐ 15</div></div><div class="gift"><div class="art">🧸</div>Ведмедик<div class="price">⭐ 15</div></div><div class="gift"><div class="art">🎁</div>Подарунок<div class="price">⭐ 25</div></div></div>
+</section>
+<section id="games" class="page"><h2>🎮 Усі ігри</h2><div class="grid">
+<button class="tile" onclick="openGame('upgrade')"><span class="art">🛡️</span><strong>Апгрейд</strong><small>Підвищуй рівень</small></button>
+<button class="tile" onclick="openGame('cow')"><span class="art">🐮</span><strong>Коров'ячий забіг</strong><small>Лови бонуси</small></button>
+<button class="tile" onclick="openGame('tap')"><span class="art">💎</span><strong>Клік-кристал</strong><small>Тапай і заробляй</small></button>
+<button class="tile" onclick="openGame('chest')"><span class="art">🎁</span><strong>Скарбниця</strong><small>Випадкова нагорода</small></button>
+<button class="tile" onclick="openGame('rocket')"><span class="art">🚀</span><strong>Ракета</strong><small>Збери зірки в польоті</small></button>
+<button class="tile" onclick="openGame('pepe')"><span class="art">🐸</span><strong>Pepe-клік</strong><small>Допоможи жабці</small></button>
+</div></section>
+<section id="play" class="page"><div class="sectionhead"><h2 id="gameTitle">Гра</h2><button onclick="go('games')">← Назад</button></div><div class="gamebox"><div id="gameArt" class="big">💎</div><h2 id="gameName">Клік-кристал</h2><p class="muted" id="gameDesc">Натискай, щоб отримувати зірки.</p><div id="gameExtra"></div><button class="action" id="gameAction" onclick="gameAction()">ГРАТИ</button><button class="secondary" onclick="go('games')">Інші ігри</button></div></section>
+<section id="shop" class="page"><h2>🎁 Магазин подарунків</h2><p class="muted">Збирай подарунки у своїй колекції. Демоверсія використовує ігрові зірки.</p><div class="giftgrid" id="giftGrid"></div></section>
+<section id="tasks" class="page"><h2>📋 Завдання</h2><div class="tile" style="min-height:auto;margin-bottom:10px"><strong>Зроби 10 кліків</strong><small>Нагорода: ⭐ 30</small><div class="progress"><i id="taskProgress"></i></div><button class="action" onclick="claimTask()">Забрати нагороду</button></div><div class="tile" style="min-height:auto"><strong>Зайди в 3 різні ігри</strong><small>Нагорода: ⭐ 50</small><p class="muted">Грай у різні режими та отримуй бонуси.</p><button class="action" onclick="claimVisit()">Забрати нагороду</button></div></section>
+<section id="bonus" class="page"><h2>🏆 Бонуси та турніри</h2><div class="hero"><h1>ЗИМОВИЙ<br>ТУРНІР</h1><p>Твій шлях до легендарних нагород!</p><div style="font-size:45px">🏆✨🐸</div></div><div class="tile" style="margin-top:12px;min-height:auto"><strong>Щоденний бонус</strong><p class="muted">Забирай зірки за вхід у гру.</p><button class="action" onclick="daily()">Забрати ⭐ 25</button></div><div class="tile" style="margin-top:12px;min-height:auto"><strong>Твій рейтинг</strong><p>🏅 Новачок • <span id="rankScore">0</span> очок</p></div></section>
+</main>
+<nav class="tabs"><button class="tab active" data-page="home" onclick="go('home')"><span>🏠</span>Головна</button><button class="tab" data-page="games" onclick="go('games')"><span>🎮</span>Ігри</button><button class="tab" data-page="shop" onclick="go('shop')"><span>🎁</span>Подарунки</button><button class="tab" data-page="tasks" onclick="go('tasks')"><span>📋</span>Завдання</button><button class="tab" data-page="bonus" onclick="go('bonus')"><span>🏆</span>Бонуси</button></nav>
+<div class="toast" id="toast"></div>
+<script>
+let stars=250,level=1,power=1,wins=0,clicks=0,visited=new Set(),claimedTask=false,claimedVisit=false,claimedDaily=false,current='tap',tapCount=0;
+const gifts=[['💝','Серце',15],['🧸','Ведмедик',15],['🎁','Подарунок',25],['🌹','Троянда',25],['🎂','Торт',50],['💐','Букет',50],['🚀','Ракета',50],['🏆','Кубок',100],['💍','Перстень',100],['💎','Діамант',100],['🍾','Шампанське',50],['🗽','Факел',337]];
+function update(){document.getElementById('stars').textContent=stars.toLocaleString('uk-UA');document.getElementById('level').textContent=level;document.getElementById('power').textContent=power;document.getElementById('wins').textContent=wins;document.getElementById('rankScore').textContent=wins*10+clicks;document.getElementById('taskProgress').style.width=Math.min(100,clicks*10)+'%'}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(p).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page===p))}
+function openGame(g){current=g;visited.add(g);let data={upgrade:['🛡️','Апгрейд','Витрачай зірки, щоб збільшувати силу.'],cow:['🐮',"Коров'ячий забіг",'Натискай кнопку та збирай бонуси для корівки.'],tap:['💎','Клік-кристал','Кожен дотик приносить зірки.'],chest:['🎁','Скарбниця','Відкрий скриню та отримай випадкову нагороду.'],rocket:['🚀','Ракета','Запусти ракету й отримай зоряний бонус.'],pepe:['🐸','Pepe-клік','Допоможи жабці назбирати зірок!']};document.getElementById('gameArt').textContent=data[g][0];document.getElementById('gameName').textContent=data[g][1];document.getElementById('gameTitle').textContent=data[g][1];document.getElementById('gameDesc').textContent=data[g][2];document.getElementById('gameExtra').innerHTML=g==='upgrade'?`<p class="coin">Сила: ${power}　Наступний рівень: ${level+1}</p><p class="muted">Ціна покращення: ⭐ ${level*40}</p>`:'<p class="muted">Твій прогрес зберігається протягом цієї сесії.</p>';document.getElementById('gameAction').textContent=g==='upgrade'?'ПРОКАЧАТИ ЗА ⭐ '+(level*40):g==='chest'?'ВІДКРИТИ СКРИНЮ':'ГРАТИ / ОТРИМАТИ ⭐';go('play')}
+function gameAction(){if(current==='upgrade'){let cost=level*40;if(stars<cost)return toast('Не вистачає зірок!');stars-=cost;level++;power+=1;toast('Апгрейд успішний! Сила +1 ⚡');openGame('upgrade')}else if(current==='chest'){let n=[10,15,25,50,75][Math.floor(Math.random()*5)];stars+=n;wins++;toast('У скрині ⭐ '+n+'!')}else{let n=current==='rocket'?20:current==='cow'?12:current==='pepe'?8:5;stars+=n*power;clicks++;tapCount++;if(tapCount%5===0)wins++;toast('КРАВАВИЙ! +'+n*power+' ⭐')}update()}
+function claimTask(){if(claimedTask)return toast('Завдання вже виконано');if(clicks<10)return toast('Потрібно ще '+(10-clicks)+' кліків');claimedTask=true;stars+=30;update();toast('Нагорода +30 ⭐')}
+function claimVisit(){if(claimedVisit)return toast('Вже забрано');if(visited.size<3)return toast('Зайди щонайменше у 3 різні ігри');claimedVisit=true;stars+=50;update();toast('+50 ⭐ за дослідження ігор')}
+function daily(){if(claimedDaily)return toast('Щоденний бонус уже забрано');claimedDaily=true;stars+=25;update();toast('Щоденний бонус +25 ⭐')}
+document.getElementById('giftGrid').innerHTML=gifts.map(g=>`<div class="gift"><div class="art">${g[0]}</div><b>${g[1]}</b><br><span class="price">⭐ ${g[2]}</span><button class="secondary" onclick="buy(${g[2]},'${g[1]}')">Купити</button></div>`).join('');
+function buy(cost,name){if(stars<cost)return toast('Не вистачає зірок');stars-=cost;update();toast('Подарунок «'+name+'» придбано! 🎉')}
+update();
+</script></body></html>
